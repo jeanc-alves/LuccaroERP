@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu Raiz para Arquitetura -->
+    <menuitem id="menu_arch_root"
+              name="Arquitetura &amp; Obras"
+              sequence="25"
+              web_icon="project,static/description/icon.png"/>
+
+    <!-- Submenus -->
+    <menuitem id="menu_arch_projects"
+              name="Projetos Arquitetônicos"
+              parent="menu_arch_root"
+              sequence="10"
+              action="project.open_view_project_all"/>
+
+    <menuitem id="menu_arch_drawings"
+              name="Pranchas &amp; Desenhos"
+              parent="menu_arch_root"
+              sequence="20"
+              action="action_arch_project_drawing"/>
+
+    <menuitem id="menu_arch_timesheets"
+              name="Apontamento de Horas"
+              parent="menu_arch_root"
+              sequence="30"
+              action="hr_timesheet.act_hr_timesheet_line"/>
+</odoo>
