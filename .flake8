@@ -1,0 +1,6 @@
+[flake8]
+; Configuração de linter recomendada pela documentação oficial do Odoo:
+; https://www.odoo.com/documentation/20.0/developer/tutorials/setup_guide.html#code-editor
+max-line-length = 120
+ignore = E501,E301,E302
+exclude = .git,__pycache__,build,dist,*.egg-info

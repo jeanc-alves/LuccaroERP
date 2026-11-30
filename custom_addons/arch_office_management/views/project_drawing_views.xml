@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pranchas: List View -->
+    <record id="view_arch_project_drawing_tree" model="ir.ui.view">
+        <field name="name">arch.project.drawing.tree</field>
+        <field name="model">arch.project.drawing</field>
+        <field name="arch" type="xml">
+            <list string="Pranchas de Arquitetura">
+                <field name="code"/>
+                <field name="revision"/>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="discipline"/>
+                <field name="scale"/>
+                <field name="status" widget="badge"
+                       decoration-info="status == 'draft'"
+                       decoration-warning="status in ('internal_review', 'client_approval')"
+                       decoration-success="status == 'released'"/>
+                <field name="responsible_user_id"/>
+                <field name="delivery_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pranchas: Form View -->
+    <record id="view_arch_project_drawing_form" model="ir.ui.view">
+        <field name="name">arch.project.drawing.form</field>
+        <field name="model">arch.project.drawing</field>
+        <field name="arch" type="xml">
+            <form string="Prancha Arquitetônica">
+                <header>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="draft,internal_review,client_approval,released"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="code" string="Código da Prancha"/>
+                        <h1>
+                            <field name="code" placeholder="Ex: ARQ-01"/>
+                        </h1>
+                        <label for="name" string="Título"/>
+                        <h2>
+                            <field name="name" placeholder="Ex: Planta Baixa Pavimento Térreo"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Identificação">
+                            <field name="project_id"/>
+                            <field name="revision"/>
+                            <field name="discipline"/>
+                            <field name="scale"/>
+                        </group>
+                        <group string="Responsabilidade &amp; Prazos">
+                            <field name="responsible_user_id"/>
+                            <field name="delivery_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Histórico de Modificações / Notas" name="notes">
+                            <field name="notes" placeholder="Descreva as alterações desta revisão..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pranchas: Search View -->
+    <record id="view_arch_project_drawing_search" model="ir.ui.view">
+        <field name="name">arch.project.drawing.search</field>
+        <field name="model">arch.project.drawing</field>
+        <field name="arch" type="xml">
+            <search string="Pesquisar Pranchas">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="project_id"/>
+                <field name="discipline"/>
+                <field name="responsible_user_id"/>
+                <filter string="Liberadas para Obra" name="released" domain="[('status', '=', 'released')]"/>
+                <filter string="Em Elaboração" name="draft" domain="[('status', '=', 'draft')]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Projeto" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Disciplina" name="group_discipline" context="{'group_by': 'discipline'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Ação para Pranchas -->
+    <record id="action_arch_project_drawing" model="ir.actions.act_window">
+        <field name="name">Pranchas e Documentos Técnicos</field>
+        <field name="res_model">arch.project.drawing</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_arch_project_drawing_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crie a primeira prancha técnica do projeto!
+            </p>
+            <p>
+                Controle códigos, revisões (R00, R01), escalas e status de aprovação de pranchas arquitetônicas e complementares.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Fases Arquitetônicas Padrão para Projetos -->
+        <record id="arch_stage_briefing" model="project.task.type">
+            <field name="name">1. Briefing &amp; Levantamento</field>
+            <field name="sequence">10</field>
+            <field name="description">Entrevista com cliente, levantamento métrico/topográfico e programa de necessidades</field>
+        </record>
+
+        <record id="arch_stage_preliminary" model="project.task.type">
+            <field name="name">2. Estudo Preliminar (EP)</field>
+            <field name="sequence">20</field>
+            <field name="description">Estudo de massa, primeiras plantas de layout, volumetria 3D inicial</field>
+        </record>
+
+        <record id="arch_stage_anteproject" model="project.task.type">
+            <field name="name">3. Anteprojeto (AP)</field>
+            <field name="sequence">30</field>
+            <field name="description">Definição arquitetônica aprovada pelo cliente com maquete eletrônica e cortes principais</field>
+        </record>
+
+        <record id="arch_stage_legal" model="project.task.type">
+            <field name="name">4. Projeto Legal / Prefeitura (PL)</field>
+            <field name="sequence">40</field>
+            <field name="description">Pranchas para aprovação em prefeitura, bombeiros e órgãos ambientais</field>
+        </record>
+
+        <record id="arch_stage_executive" model="project.task.type">
+            <field name="name">5. Projeto Executivo &amp; Detalhamento (PE)</field>
+            <field name="sequence">50</field>
+            <field name="description">Plantas cotadas, paginação de piso, forro, iluminação, marcenaria e memoriais</field>
+        </record>
+
+        <record id="arch_stage_bim_coordination" model="project.task.type">
+            <field name="name">6. Compatibilização BIM &amp; Complementares</field>
+            <field name="sequence">60</field>
+            <field name="description">Clash detection e compatibilização com engenharia estrutural e instalações MEP</field>
+        </record>
+
+        <record id="arch_stage_site_supervision" model="project.task.type">
+            <field name="name">7. Acompanhamento de Obra (AO)</field>
+            <field name="sequence">70</field>
+            <field name="description">Visitas técnicas à obra para esclarecimento de dúvidas e verificação de conformidade</field>
+        </record>
+    </data>
+</odoo>
